@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sergio de Iscar · Full stack developer and AI engineer</title>
+    <meta name="description" content="Portfolio of Sergio de Iscar, full stack developer and AI engineer in Madrid: Mr. Wolf, levare, rc3ds and the work before them." />
+    <meta name="theme-color" content="#0c0b09" />
+    <link rel="canonical" href="https://sergiodeiscarvalera.github.io/Portfolio-SergioDeIscar/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sergiodeiscarvalera.github.io/Portfolio-SergioDeIscar/" />
+    <meta property="og:title" content="Sergio de Iscar" />
+    <meta property="og:description" content="Full stack developer and AI engineer. A portfolio in ten scenes." />
+    <meta property="og:image" content="https://sergiodeiscarvalera.github.io/Portfolio-SergioDeIscar/card.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./hen.svg" type="image/svg+xml" />
+    <link rel="preload" href="./fonts/slab.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <header>
+      <a class="mark" href="#top" aria-label="Sergio de Iscar"><img src="./hen.svg" alt="" width="40" height="40" /></a>
+      <button type="button" id="sound" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b></i><span data-es="Sonido">Sound</span></button>
+      <button type="button" data-language="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-language="es" lang="es" aria-label="Español">ES</button>
+      <button type="button" class="menu" data-sheet="index" data-es="Índice">Index</button>
+    </header>
+    <main>
+      <section class="stop " id="top">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/case-tall.webp" />
+          <img src="./stills/case.webp" fetchpriority="high" alt="" />
+        </picture>
+        <div class="words">
+          <h1>Sergio<br />de Iscar</h1>
+          <p class="line" data-es="Desarrollador full stack e ingeniero de IA">Full stack developer and AI engineer</p>
+          <p class="links"><a class="button" id="enter" href="#projects" data-es="Entrar">Come in</a><a href="https://github.com/SergioDeIscarValera">GitHub</a><a href="https://www.linkedin.com/in/sergio-de-iscar-valera/">LinkedIn</a></p>
+        </div>
+      </section>
+      <section class="stop " id="projects">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/kitchen-tall.webp" />
+          <img src="./stills/kitchen.webp" loading="lazy" alt="" />
+        </picture>
+        <div class="words">
+          <h2>Mr. Wolf</h2>
+          <p class="line" data-es="Una sala de control para agentes de IA, en un servidor propio.">A control room for AI agents, on your own server.</p>
+          <p class="links"><a class="button" href="https://github.com/SergioDeIscarValera/mr-wolf" data-es="Código">Code</a><button type="button" class="plain" data-sheet="wolf" data-es="Más">More</button></p>
+          <p class="ask" id="ask" hidden><code>rm -r ./stains</code><button type="button" id="allow" data-es="Permitir">Allow</button><button type="button" id="deny" data-es="Denegar">Deny</button></p>
+        </div>
+        <p class="hint" data-es="Toque lo que está fuera de sitio">Touch what is out of place</p>
+      </section>
+      <section class="stop " id="levare">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/twist-tall.webp" />
+          <img src="./stills/twist.webp" loading="lazy" alt="" />
+        </picture>
+        <div class="words">
+          <h2>levare</h2>
+          <p class="line" data-es="Música escrita como código, tocada por instrumentos reales.">Music written as code, played by real instruments.</p>
+          <p class="links"><button type="button" class="button" id="play" data-es="Que suene">Play it</button><a class="" href="https://github.com/SergioDeIscarValera/levare" data-es="Código">Code</a><button type="button" class="plain" data-sheet="levare" data-es="Más">More</button></p>
+        </div>
+      </section>
+      <section class="stop " id="rc3ds">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/console-tall.webp" />
+          <img src="./stills/console.webp" loading="lazy" alt="" />
+        </picture>
+        <div class="words">
+          <h2>rc3ds</h2>
+          <p class="line" data-es="Juegos en una Nintendo 3DS de verdad, desde la terminal o con un agente.">Games on a real Nintendo 3DS, driven from a terminal or by an agent.</p>
+          <p class="links"><button type="button" class="button red" id="reload" data-es="Cambiar el código en marcha">Change the code while it runs</button><a class="" href="https://github.com/SergioDeIscarValera/3ds-remote-controller" data-es="Código">Code</a><button type="button" class="plain" data-sheet="rc3ds" data-es="Más">More</button></p>
+        </div>
+        <p class="hint" data-es="Toque la consola para saltar">Touch the console to jump</p>
+      </section>
+      <section class="stop " id="mvp">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/toaster-tall.webp" />
+          <img src="./stills/toaster.webp" loading="lazy" alt="" />
+        </picture>
+        <div class="words">
+          <h2>MVP Maker</h2>
+          <p class="line" id="hours" data-es="De la idea al producto en 4 horas.">From an idea to a product in 4 hours.</p>
+          <p class="links"><a class="button" href="https://www.linkedin.com/posts/sergio-de-iscar-valera_todav%C3%ADa-desarrollas-mvps-picando-l%C3%ADnea-activity-7371271210237714434-qH0Q" data-es="Ver en LinkedIn">See it on LinkedIn</a></p>
+        </div>
+        <p class="hint" data-es="Baje la palanca">Pull the lever</p>
+      </section>
+      <section class="stop leg" id="experience">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/car-tall.webp" />
+          <img src="./stills/car.webp" loading="lazy" alt="" />
+        </picture>
+        <div class="words">
+          <h3>Ringr.ai</h3>
+          <p class="line" data-es="Agentes de voz que atienden el teléfono de las empresas.">Voice agents that answer the phone for companies.</p>
+          <p class="links"><a class="button" href="https://ringr.ai">Ringr.ai</a></p>
+        </div>
+      </section>
+      <section class="stop leg" id="autonomea">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/car-tall.webp" />
+          <img src="./stills/car.webp" loading="lazy" alt="" />
+        </picture>
+        <div class="words">
+          <h3>Autonomea</h3>
+          <p class="line" data-es="Automatización con IA para restaurantes.">AI automation for restaurants.</p>
+          <p class="links"><a class="button" href="https://www.linkedin.com/company/autonomea">Autonomea</a></p>
+        </div>
+      </section>
+      <section class="stop leg" id="ahyres">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/car-tall.webp" />
+          <img src="./stills/car.webp" loading="lazy" alt="" />
+        </picture>
+        <div class="words">
+          <h3>Ahyres</h3>
+          <p class="line" data-es="Flotas de drones sobre mapas 3D.">Drone fleets on 3D maps.</p>
+          <p class="links"><a class="button" href="https://ahyres.com">Ahyres</a></p>
+        </div>
+      </section>
+      <section class="stop leg" id="seshatai">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/car-tall.webp" />
+          <img src="./stills/car.webp" loading="lazy" alt="" />
+        </picture>
+        <div class="words">
+          <h3>SeshatAI</h3>
+          <p class="line" data-es="Contenido para redes hecho con IA. Fundador.">Content for social media, made with AI. Founder.</p>
+          <p class="links"><a class="button" href="https://www.linkedin.com/company/seshatai">SeshatAI</a></p>
+        </div>
+      </section>
+      <section class="stop leg" id="racks">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/car-tall.webp" />
+          <img src="./stills/car.webp" loading="lazy" alt="" />
+        </picture>
+        <div class="words">
+          <h3>Racks Academy</h3>
+          <p class="line" data-es="Especialista en IA, con la Universidad Rey Juan Carlos.">AI specialist, with Universidad Rey Juan Carlos.</p>
+          <p class="links"></p>
+        </div>
+      </section>
+      <section class="stop leg" id="luis-vives">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/car-tall.webp" />
+          <img src="./stills/car.webp" loading="lazy" alt="" />
+        </picture>
+        <div class="words">
+          <h3>IES Luis Vives</h3>
+          <p class="line" data-es="Dos grados, y Virtual Origen: la energía de una finca solar.">Two degrees, and Virtual Origen: the energy of a solar home.</p>
+          <p class="links"><a class="button" href="https://github.com/SergioDeIscarValera/VirtualOrigen">Virtual Origen</a></p>
+        </div>
+      </section>
+      <section class="stop " id="stack">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/shop-tall.webp" />
+          <img src="./stills/shop.webp" loading="lazy" alt="" />
+        </picture>
+        <div class="words">
+          <h2>Stack</h2>
+          <p class="line" id="tool" aria-live="polite" data-es="Cuarenta herramientas. Coja una.">Forty tools. Take one.</p>
+          <p class="links"></p>
+          <ul class="unseen"><li data-tool="claude">Claude Code</li><li data-tool="modelcontextprotocol">MCP</li><li data-tool="openai">OpenAI</li><li data-tool="googlegemini">Gemini</li><li data-tool="n8n">n8n</li><li data-tool="ollama">Ollama</li><li data-tool="huggingface">Hugging Face</li><li data-tool="replicate">Replicate</li><li data-tool="elevenlabs">ElevenLabs</li><li data-tool="python">Python</li><li data-tool="fastapi">FastAPI</li><li data-tool="nodedotjs">Node.js</li><li data-tool="graphql">GraphQL</li><li data-tool="springboot">Spring Boot</li><li data-tool="mongodb">MongoDB</li><li data-tool="postgresql">PostgreSQL</li><li data-tool="supabase">Supabase</li><li data-tool="firebase">Firebase</li><li data-tool="typescript">TypeScript</li><li data-tool="react">React</li><li data-tool="threedotjs">Three.js</li><li data-tool="cesium">CesiumJS</li><li data-tool="flutter">Flutter</li><li data-tool="kotlin">Kotlin</li><li data-tool="jetpackcompose">Compose</li><li data-tool="docker">Docker</li><li data-tool="kubernetes">Kubernetes</li><li data-tool="amazonwebservices">AWS</li><li data-tool="googlecloud">Google Cloud</li><li data-tool="cloudflare">Cloudflare</li><li data-tool="railway">Railway</li><li data-tool="githubactions">Actions</li><li data-tool="c">C17</li><li data-tool="ros">ROS 2</li><li data-tool="mqtt">MQTT</li><li data-tool="dji">DJI Cloud</li><li data-tool="espressif">ESP8266</li><li data-tool="nintendo3ds">3DS</li><li data-tool="unity">Unity</li><li data-tool="blender">Blender</li></ul>
+        </div>
+      </section>
+      <section class="stop " id="drones">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/trunk-tall.webp" />
+          <img src="./stills/trunk.webp" loading="lazy" alt="" />
+        </picture>
+        <div class="words">
+          <h2>Drones</h2>
+          <p class="line" data-es="Los volaba antes de programarlos.">I flew them before I wrote software for them.</p>
+          <p class="links"><a class="button" href="https://www.youtube.com/@elpollo165" data-es="Canal ElPollo">ElPollo channel</a><button type="button" class="plain" data-sheet="drones" data-es="Vídeos">Videos</button></p>
+        </div>
+      </section>
+      <section class="stop small" id="early">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/all-tall.webp" />
+          <img src="./stills/all.webp" loading="lazy" alt="" />
+        </picture>
+        <div class="words">
+          <h2><span id="who" data-es="Primeros proyectos">Early projects</span></h2>
+          <p class="line" id="what" aria-live="polite" data-es="Cuatro estaban desayunando.">Four of them were having breakfast.</p>
+          <p class="links"><span id="where" class="links"></span></p>
+          <p class="four"><button type="button" data-who="bigpig">BigPig</button><button type="button" data-who="pomo">PomoFlutter</button><button type="button" data-who="clima">ClimaFlutter</button><button type="button" data-who="poke">PokeFlutter</button></p>
+        </div>
+      </section>
+      <section class="stop gold" id="contact">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/inside-tall.webp" />
+          <img src="./stills/inside.webp" loading="lazy" alt="" />
+        </picture>
+        <div class="words">
+          <h2><span data-es="Contacto">Contact</span></h2>
+          <p class="line" data-es="Estaba en el maletín.">It was in the case all along.</p>
+          <p class="links"><a class="button" href="https://www.linkedin.com/in/sergio-de-iscar-valera/">LinkedIn</a><a class="button" href="https://github.com/SergioDeIscarValera">GitHub</a><button type="button" class="plain" data-sheet="credits" data-es="Créditos">Credits</button></p>
+        </div>
+      </section>
+    </main>
+    <dialog id="sheet-index" aria-label="Index" data-es-label="Índice">
+      <form method="dialog"><button aria-label="Close" data-es-label="Cerrar">×</button></form>
+      <nav><a href="#projects">Mr. Wolf</a><a href="#levare">levare</a><a href="#rc3ds">rc3ds</a><a href="#mvp">MVP Maker</a><a href="#experience" data-es="Experiencia">Experience</a><a href="#stack">Stack</a><a href="#drones">Drones</a><a href="#early" data-es="Primeros proyectos">Early projects</a><a href="#contact" data-es="Contacto">Contact</a></nav>
+    </dialog>
+    <dialog id="sheet-wolf" aria-label="Mr. Wolf">
+      <form method="dialog"><button aria-label="Close" data-es-label="Cerrar">×</button></form>
+      <h2>Mr. Wolf</h2>
+      <p data-es="Se da un trabajo desde el navegador, también desde el móvil. Cada agente trabaja en su proyecto y, si algo necesita permiso, se para y pregunta.">You give a job from a browser, a phone included. Each agent works on its project, and when something needs permission it stops and asks.</p>
+      <dl><div><dt data-es="Sesiones">Sessions</dt><dd data-es="Varias a la vez, una por proyecto">Many at once, one per project</dd></div><div><dt data-es="Control">Control</dt><dd data-es="Permitir o denegar cada herramienta; tope de gasto">Allow or deny each tool; a cap on spending</dd></div><div><dt data-es="Extras">Extras</dt><dd data-es="Voz, avisos push, trabajos programados, navegador en directo">Voice, push notices, scheduled jobs, live browser</dd></div><div><dt data-es="Versión">Release</dt><dd data-es="v0.28.0, MIT">v0.28.0, MIT</dd></div></dl>
+      <ul class="tags"><li>Claude Agent SDK</li><li>Python</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>Docker</li></ul>
+    </dialog>
+    <dialog id="sheet-levare" aria-label="levare">
+      <form method="dialog"><button aria-label="Close" data-es-label="Cerrar">×</button></form>
+      <h2>levare</h2>
+      <p data-es="Un agente escribe la partitura; levare la toca con instrumentos grabados, la mezcla, la masteriza y la mide. Cada nota se puede cambiar.">An agent writes the score; levare plays it with recorded instruments, mixes it, masters it and measures it. Every note can be changed.</p>
+      <dl><div><dt data-es="Músicos">Players</dt><dd data-es="31 bibliotecas de instrumentos, 3.000 sonidos de sintetizador">31 libraries of instruments, 3,000 synth patches</dd></div><div><dt data-es="Velocidad">Speed</dt><dd data-es="Dos minutos de música con 19 partes en 12 s">Two minutes of music with 19 parts in 12 s</dd></div><div><dt data-es="Red">Network</dt><dd data-es="Ninguna">None</dd></div><div><dt data-es="Versión">Release</dt><dd data-es="v0.55.0, MIT">v0.55.0, MIT</dd></div></dl>
+      <p data-es="Esta página suena con una sola melodía y diez bandas, una por escena.">This page plays one tune with ten bands, one for each scene.</p>
+      <p class="bands"><button type="button" data-band="house" aria-pressed="false" data-es="Jazz noir">Noir jazz</button><button type="button" data-band="bossa" aria-pressed="false">Bossa nova</button><button type="button" data-band="twist" aria-pressed="false">Twist</button><button type="button" data-band="chip" aria-pressed="false" data-es="8 bits">8 bits</button><button type="button" data-band="tiptoe" aria-pressed="false">Pizzicato</button><button type="button" data-band="drive" aria-pressed="false">Soul</button><button type="button" data-band="pawn" aria-pressed="false">Hip-hop</button><button type="button" data-band="sky" aria-pressed="false">Synthwave</button><button type="button" data-band="aloha" aria-pressed="false" data-es="Ukelele">Ukulele</button><button type="button" data-band="gold" aria-pressed="false" data-es="Caja de música">Music box</button></p>
+      <ul class="tags"><li>Python</li><li>C++</li><li>sfizz</li><li>Surge XT</li><li>Docker</li></ul>
+    </dialog>
+    <dialog id="sheet-rc3ds" aria-label="rc3ds">
+      <form method="dialog"><button aria-label="Close" data-es-label="Cerrar">×</button></form>
+      <h2>rc3ds</h2>
+      <p data-es="Cambia el código de un juego en marcha sin perder la partida, graba y rebobina, y convierte un cuelgue en la línea que lo causó. Medido en una Old 3DS XL.">It changes the code of a running game without losing the match, records and rewinds, and turns a crash into the line that caused it. Measured on an Old 3DS XL.</p>
+      <dl><div><dt data-es="Instalar">Install</dt><dd data-es="4,5 a 7,2 s">4.5 to 7.2 s</dd></div><div><dt data-es="Recargar">Reload</dt><dd data-es="0,07 s">0.07 s</dd></div><div><dt data-es="Captura">Screenshot</dt><dd data-es="79 a 309 ms">79 to 309 ms</dd></div><div><dt data-es="Rebobinar">Rewind</dt><dd data-es="60 fotogramas en 0,1 s">60 frames in 0.1 s</dd></div><div><dt data-es="Versión">Release</dt><dd data-es="v0.6.1, MIT">v0.6.1, MIT</dd></div></dl>
+      <ul class="tags"><li>C17</li><li>Python</li><li>MCP</li><li>devkitARM</li></ul>
+    </dialog>
+    <dialog id="sheet-drones" aria-label="ElPollo">
+      <form method="dialog"><button aria-label="Close" data-es-label="Cerrar">×</button></form>
+      <h2>ElPollo</h2>
+      <p data-es="Vídeos de 2019 a 2021.">Videos from 2019 to 2021.</p>
+      <ul class="videos"><li><a href="https://www.youtube.com/watch?v=-fEl9uhNhiI"><img src="./videos/v-fEl9uhNhiI.webp" width="640" height="360" loading="lazy" alt="" /><strong>Resumen 2021</strong> Mavic Air 2</a></li><li><a href="https://www.youtube.com/watch?v=njbiYrH9L9Q"><img src="./videos/vnjbiYrH9L9Q.webp" width="640" height="360" loading="lazy" alt="" /><strong>Albalate de Zorita</strong> Mavic Air 2</a></li><li><a href="https://www.youtube.com/watch?v=_l3ImkMhQ7w"><img src="./videos/v_l3ImkMhQ7w.webp" width="640" height="360" loading="lazy" alt="" /><strong>Monasterio de Pelayos</strong> FPV</a></li><li><a href="https://www.youtube.com/watch?v=Zv1MR_EvPRM"><img src="./videos/vZv1MR_EvPRM.webp" width="640" height="360" loading="lazy" alt="" /><strong>Pasarón de la Vera</strong> DJI Spark</a></li></ul>
+      
+    </dialog>
+    <dialog id="sheet-credits" aria-label="Credits" data-es-label="Créditos">
+      <form method="dialog"><button aria-label="Close" data-es-label="Cerrar">×</button></form>
+      <h2 data-es="Créditos">Credits</h2>
+      <p data-es="Un homenaje a Pulp Fiction. Escenas modeladas en Blender y dibujadas en directo con Three.js.">An homage to Pulp Fiction. Scenes modelled in Blender and drawn live with Three.js.</p>
+      <p data-es="Música y efectos originales, escritos para esta página y tocados con levare.">Original music and sounds, written for this page and played with levare.</p>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
