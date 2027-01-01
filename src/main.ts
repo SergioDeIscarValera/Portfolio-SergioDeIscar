@@ -1,9 +1,9 @@
 import './style.css'
 import { Director, type Stop } from './director'
 import { Sound, type Band } from './sound'
-import { Apartment, Car, Diner, Kitchen, Shop, Speech, Toaster, Trunk, type Tool } from './sets'
+import { Apartment, Balcony, Car, Diner, Kitchen, Shop, Speech, Trunk, type Tool } from './sets'
 import type { FilmSet } from './set'
-import { firstLanguage, keepLanguage, say, speak, type Language } from './words'
+import { firstLanguage, keepLanguage, percent, say, speak, type Language } from './words'
 
 const get = <T extends HTMLElement>(query: string) => document.querySelector<T>(query)!
 const all = <T extends HTMLElement>(query: string) => [...document.querySelectorAll<T>(query)]
@@ -37,9 +37,9 @@ async function tools(): Promise<Tool[]> {
 
 const apartment = new Apartment()
 const kitchen = new Kitchen()
+const balcony = new Balcony()
 const diner = new Diner()
 const speech = new Speech()
-const toaster = new Toaster()
 const shop = new Shop(tools)
 const car = new Car(['ringr', 'autonomea', 'ahyres', 'seshatai', 'racks-academy', 'ies-luis-vives'].map((name) => `./signs/${name}`))
 
@@ -73,7 +73,7 @@ for (const button of bands) {
 // The page itself clicks too. What a scene answers by itself is left to the scene.
 document.addEventListener('click', (event) => {
   const pressed = (event.target as Element).closest('button, a')
-  if (!pressed || pressed.matches('#play, #sound, #reload, [data-who], [data-band]')) return
+  if (!pressed || pressed.matches('#play, #sound, #reload, #question, [data-who], [data-band]')) return
   sound.play(pressed.id === 'allow' ? 'yes' : pressed.id === 'deny' ? 'no' : pressed.matches('[data-sheet]') ? 'sheet' : 'press')
 })
 
@@ -98,11 +98,15 @@ get('#deny').addEventListener('click', () => {
 
 get('#reload').addEventListener('click', () => speech.game.reload())
 
-const hours = get('#hours')
-toaster.hours = (done) => {
-  if (done < 4) say(hours, `${done.toFixed(1)} h…`, `${done.toFixed(1).replace('.', ',')} h…`)
-  else say(hours, 'Done: 4 hours, not 30.', 'Hecho: 4 horas, no 30.')
+// Juan: the page writes down what he is asked and what he says.
+const SPOKEN = [['Yes', 'Sí'], ['No', 'No'], ['The text does not say', 'El texto no lo dice']]
+const said = get('#said')
+balcony.told = ({ ask: [en, es], shares }, answer) => {
+  if (answer === undefined) return say(said, en, es)
+  const best = shares.map((each) => each.indexOf(Math.max(...each)))
+  return say(said, `${en} ${SPOKEN[best[0]][0]}, ${percent(shares[0][best[0]], 0)}.`, `${es} ${SPOKEN[best[1]][1]}, ${percent(shares[1][best[1]], 1)}.`)
 }
+get('#question').addEventListener('click', () => balcony.ask())
 
 const tool = get('#tool')
 shop.named = (taken) => {
@@ -121,7 +125,7 @@ const guests = all('[data-who]')
 
 const scene = (set: FilmSet, shot: string, band: Band, leg = 0) => ({ set, shot, band, leg })
 const stops: Stop[] = [
-  scene(apartment, 'case', 'house'), scene(kitchen, 'main', 'bossa'), scene(diner, 'main', 'twist'), scene(speech, 'main', 'chip'), scene(toaster, 'main', 'tiptoe'),
+  scene(apartment, 'case', 'house'), scene(kitchen, 'main', 'bossa'), scene(balcony, 'main', 'western'), scene(diner, 'main', 'twist'), scene(speech, 'main', 'chip'),
   ...Array.from({ length: 6 }, (_, leg) => scene(car, 'main', 'drive', leg)),
   scene(shop, 'main', 'pawn'), scene(new Trunk(), 'main', 'sky'), scene(apartment, 'all', 'aloha'), scene(apartment, 'inside', 'gold'),
 ].map((stop, i) => ({ ...stop, section: all('.stop')[i] }))

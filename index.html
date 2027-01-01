@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Sergio de Iscar · Full stack developer and AI engineer</title>
-    <meta name="description" content="Portfolio of Sergio de Iscar, full stack developer and AI engineer in Madrid: Mr. Wolf, levare, rc3ds and the work before them." />
+    <meta name="description" content="Portfolio of Sergio de Iscar, full stack developer and AI engineer in Madrid: Mr. Wolf, juan-nano, levare, rc3ds and the work before them." />
     <meta name="theme-color" content="#0c0b09" />
     <link rel="canonical" href="https://sergiodeiscarvalera.github.io/Portfolio-SergioDeIscar/" />
     <meta property="og:type" content="website" />
@@ -50,6 +50,18 @@
         </div>
         <p class="hint" data-es="Toque lo que está fuera de sitio">Touch what is out of place</p>
       </section>
+      <section class="stop " id="juan-nano">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/balcony-tall.webp" />
+          <img src="./stills/balcony.webp" loading="lazy" alt="" />
+        </picture>
+        <div class="words">
+          <h2>juan-nano</h2>
+          <p class="line" id="said" aria-live="polite" data-es="Un modelo de IA pequeño que decide con una palabra: sí, no o «?».">A small AI model that decides in one word: yes, no or “?”.</p>
+          <p class="links"><button type="button" class="button red" id="question" data-es="Hágale una pregunta">Ask him something</button><a class="" href="https://github.com/SergioDeIscarValera/juan-nano" data-es="Código">Code</a><button type="button" class="plain" data-sheet="juan" data-es="Más">More</button></p>
+        </div>
+        <p class="hint" data-es="Toque el teléfono">Touch the phone</p>
+      </section>
       <section class="stop " id="levare">
         <picture>
           <source media="(max-aspect-ratio: 1/1)" srcset="./stills/twist-tall.webp" />
@@ -72,18 +84,6 @@
           <p class="links"><button type="button" class="button red" id="reload" data-es="Cambiar el código en marcha">Change the code while it runs</button><a class="" href="https://github.com/SergioDeIscarValera/3ds-remote-controller" data-es="Código">Code</a><button type="button" class="plain" data-sheet="rc3ds" data-es="Más">More</button></p>
         </div>
         <p class="hint" data-es="Toque la consola para saltar">Touch the console to jump</p>
-      </section>
-      <section class="stop " id="mvp">
-        <picture>
-          <source media="(max-aspect-ratio: 1/1)" srcset="./stills/toaster-tall.webp" />
-          <img src="./stills/toaster.webp" loading="lazy" alt="" />
-        </picture>
-        <div class="words">
-          <h2>MVP Maker</h2>
-          <p class="line" id="hours" data-es="De la idea al producto en 4 horas.">From an idea to a product in 4 hours.</p>
-          <p class="links"><a class="button" href="https://www.linkedin.com/posts/sergio-de-iscar-valera_todav%C3%ADa-desarrollas-mvps-picando-l%C3%ADnea-activity-7371271210237714434-qH0Q" data-es="Ver en LinkedIn">See it on LinkedIn</a></p>
-        </div>
-        <p class="hint" data-es="Baje la palanca">Pull the lever</p>
       </section>
       <section class="stop leg" id="experience">
         <picture>
@@ -200,7 +200,7 @@
     </main>
     <dialog id="sheet-index" aria-label="Index" data-es-label="Índice">
       <form method="dialog"><button aria-label="Close" data-es-label="Cerrar">×</button></form>
-      <nav><a href="#projects">Mr. Wolf</a><a href="#levare">levare</a><a href="#rc3ds">rc3ds</a><a href="#mvp">MVP Maker</a><a href="#experience" data-es="Experiencia">Experience</a><a href="#stack">Stack</a><a href="#drones">Drones</a><a href="#early" data-es="Primeros proyectos">Early projects</a><a href="#contact" data-es="Contacto">Contact</a></nav>
+      <nav><a href="#projects">Mr. Wolf</a><a href="#juan-nano">juan-nano</a><a href="#levare">levare</a><a href="#rc3ds">rc3ds</a><a href="#experience" data-es="Experiencia">Experience</a><a href="#stack">Stack</a><a href="#drones">Drones</a><a href="#early" data-es="Primeros proyectos">Early projects</a><a href="#contact" data-es="Contacto">Contact</a></nav>
     </dialog>
     <dialog id="sheet-wolf" aria-label="Mr. Wolf">
       <form method="dialog"><button aria-label="Close" data-es-label="Cerrar">×</button></form>
@@ -209,13 +209,22 @@
       <dl><div><dt data-es="Sesiones">Sessions</dt><dd data-es="Varias a la vez, una por proyecto">Many at once, one per project</dd></div><div><dt data-es="Control">Control</dt><dd data-es="Permitir o denegar cada herramienta; tope de gasto">Allow or deny each tool; a cap on spending</dd></div><div><dt data-es="Extras">Extras</dt><dd data-es="Voz, avisos push, trabajos programados, navegador en directo">Voice, push notices, scheduled jobs, live browser</dd></div><div><dt data-es="Versión">Release</dt><dd data-es="v0.28.0, MIT">v0.28.0, MIT</dd></div></dl>
       <ul class="tags"><li>Claude Agent SDK</li><li>Python</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>Docker</li></ul>
     </dialog>
+    <dialog id="sheet-juan" aria-label="juan-nano">
+      <form method="dialog"><button aria-label="Close" data-es-label="Cerrar">×</button></form>
+      <h2>juan-nano</h2>
+      <p data-es="Se le da un texto y una pregunta. Lee una vez y contesta con una palabra: sí, no, una letra de una lista o «?» cuando el texto no lo dice. También dice lo seguro que está.">You give it a text and a question. It reads once and answers in one word: yes, no, a letter from a list, or “?” when the text does not say. It also says how sure it is.</p>
+      <dl><div><dt data-es="Tamaño">Size</dt><dd data-es="0.6B, 639 MB. Sin conexión">0.6B, 639 MB. Offline</dd></div><div><dt data-es="Velocidad">Speed</dt><dd data-es="0,3 s en un procesador; 12 ms en una gráfica de portátil">0.3 s on a processor; 12 ms on a laptop graphics card</dd></div><div><dt data-es="Examen">Exam</dt><dd data-es="605 de 811, el 74,6 %. Su maestro, siete veces mayor, 629">605 of 811, 74.6%. Its teacher, seven times larger, 629</dd></div><div><dt data-es="Versión">Release</dt><dd data-es="v0.1.0, Apache 2.0">v0.1.0, Apache 2.0</dd></div></dl>
+      <p data-es="Lo que dice aquí por teléfono es lo que contestó el modelo publicado, sobre textos de dos o tres frases.">What he says on the phone here is what the published model answered, about texts of two or three sentences.</p>
+      <p><a href="https://huggingface.co/PolloScript/juan-nano" data-es="El modelo, en Hugging Face">The model, on Hugging Face</a> · <a href="https://github.com/GodGMN/juan" data-es="Juan, de GodGMN: el maestro y la idea">Juan, by GodGMN: the teacher and the idea</a></p>
+      <ul class="tags"><li>Python</li><li>PyTorch</li><li>Transformers</li><li>llama.cpp</li><li>Qwen3</li></ul>
+    </dialog>
     <dialog id="sheet-levare" aria-label="levare">
       <form method="dialog"><button aria-label="Close" data-es-label="Cerrar">×</button></form>
       <h2>levare</h2>
       <p data-es="Un agente escribe la partitura; levare la toca con instrumentos grabados, la mezcla, la masteriza y la mide. Cada nota se puede cambiar.">An agent writes the score; levare plays it with recorded instruments, mixes it, masters it and measures it. Every note can be changed.</p>
       <dl><div><dt data-es="Músicos">Players</dt><dd data-es="31 bibliotecas de instrumentos, 3.000 sonidos de sintetizador">31 libraries of instruments, 3,000 synth patches</dd></div><div><dt data-es="Velocidad">Speed</dt><dd data-es="Dos minutos de música con 19 partes en 12 s">Two minutes of music with 19 parts in 12 s</dd></div><div><dt data-es="Red">Network</dt><dd data-es="Ninguna">None</dd></div><div><dt data-es="Versión">Release</dt><dd data-es="v0.55.0, MIT">v0.55.0, MIT</dd></div></dl>
       <p data-es="Esta página suena con una sola melodía y diez bandas, una por escena.">This page plays one tune with ten bands, one for each scene.</p>
-      <p class="bands"><button type="button" data-band="house" aria-pressed="false" data-es="Jazz noir">Noir jazz</button><button type="button" data-band="bossa" aria-pressed="false">Bossa nova</button><button type="button" data-band="twist" aria-pressed="false">Twist</button><button type="button" data-band="chip" aria-pressed="false" data-es="8 bits">8 bits</button><button type="button" data-band="tiptoe" aria-pressed="false">Pizzicato</button><button type="button" data-band="drive" aria-pressed="false">Soul</button><button type="button" data-band="pawn" aria-pressed="false">Hip-hop</button><button type="button" data-band="sky" aria-pressed="false">Synthwave</button><button type="button" data-band="aloha" aria-pressed="false" data-es="Ukelele">Ukulele</button><button type="button" data-band="gold" aria-pressed="false" data-es="Caja de música">Music box</button></p>
+      <p class="bands"><button type="button" data-band="house" aria-pressed="false" data-es="Jazz noir">Noir jazz</button><button type="button" data-band="bossa" aria-pressed="false">Bossa nova</button><button type="button" data-band="western" aria-pressed="false">Western</button><button type="button" data-band="twist" aria-pressed="false">Twist</button><button type="button" data-band="chip" aria-pressed="false" data-es="8 bits">8 bits</button><button type="button" data-band="drive" aria-pressed="false">Soul</button><button type="button" data-band="pawn" aria-pressed="false">Hip-hop</button><button type="button" data-band="sky" aria-pressed="false">Synthwave</button><button type="button" data-band="aloha" aria-pressed="false" data-es="Ukelele">Ukulele</button><button type="button" data-band="gold" aria-pressed="false" data-es="Caja de música">Music box</button></p>
       <ul class="tags"><li>Python</li><li>C++</li><li>sfizz</li><li>Surge XT</li><li>Docker</li></ul>
     </dialog>
     <dialog id="sheet-rc3ds" aria-label="rc3ds">

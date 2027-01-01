@@ -1,7 +1,9 @@
 import * as THREE from 'three'
+import { CALLS, type Call } from './calls'
 import { Game } from './game'
 import type { Noise } from './sound'
 import { drawing, FilmSet, place, smooth, type Moment, type Place, type Shot } from './set'
+import { percent, spoken } from './words'
 
 /** Hens move their heads in jerks. */
 /** Who says what at the table. */
@@ -578,96 +580,127 @@ export class Shop extends FilmSet {
   }
 }
 
-/** Something about to pop. */
-export class Toaster extends FilmSet {
-  protected readonly model = 'toaster'
+/** What he can say, with the noise and the word of each one. */
+const SAYS = [
+  { noise: 'yes', label: ['YES', 'SÍ'], word: ['YES!', '¡SÍ!'], colour: '#f1c32d' },
+  { noise: 'no', label: ['NO', 'NO'], word: ['NO!', '¡NO!'], colour: '#c2152f' },
+  { noise: 'ask', label: ['?', '?'], word: ['?', '?'], colour: '#efe7d6' },
+] as const
+/** Seconds: the phone rings, he thinks, he answers and the picture rests. */
+const RINGS = 0.75
+const ANSWERS = 1.35
+const RESTS = 2.6
+
+/** The boss by the pool. He picks up the phone, hears a question and says one word. */
+export class Balcony extends FilmSet {
+  protected readonly model = 'balcony'
   readonly shots: Record<string, Shot> = {
-    main: { from: [-0.34, -0.9, 1.38], look: [-0.47, 0.9, 1.09], lens: 38, push: 0.4, tall: { from: [0.05, -0.95, 1.4], look: [0.02, 0.9, 1.04], lens: 50 } },
+    main: { from: [-0.1, -2.6, 1.28], look: [-0.2, 0.4, 1.13], lens: 32, push: 0.4, reach: [0.05, 0.1], tall: { from: [0.17, -3.4, 1.36], look: [0.15, 0.4, 0.96], lens: 46 } },
   }
-  /** Hours on the dial, for the page. */
-  hours: (hours: number) => void = () => {}
-  private toasting = -1
-  private up = 1
-  private speed = 0
-  private made = 0
-  private readonly faces: THREE.CanvasTexture[] = []
+  /** Tells the page what he was asked, and what he said once he says it. */
+  told: (call: Call, answer?: number) => void = () => {}
+  private call = -1
+  private since = Infinity
+  private heard = 0
+  private neigh = 0
+  private screen!: THREE.CanvasTexture
+  private drawn = ''
   get lively() {
-    return this.toasting >= 0 || this.speed !== 0
+    return this.since < RESTS || this.neigh > 0
+  }
+
+  /** The option he is most sure of, in the language of the page. */
+  private get answer() {
+    const shares = CALLS[this.call].shares[spoken()]
+    return shares.indexOf(Math.max(...shares))
+  }
+
+  ask() {
+    if (this.since < ANSWERS) return
+    this.call = (this.call + 1) % CALLS.length
+    this.since = 0
+    this.feel({ noise: 'ring', at: this.spotOf('phone', [0, -0.05, 0.1]), word: ['RING!', '¡RING!'], pieces: 10, size: 0.8, kick: 0.4 })
+    this.told(CALLS[this.call])
   }
 
   protected dress() {
-    this.sky('#ffe9c4', '#4a3018', 1.05)
-    this.spot('#ffe2a6', 30, [2.2, -1.2, 2.5], [0, 0.8, 1.0], 0.8, 9)
-    this.bulb('#ffd08a', 3, [-1.0, 0.0, 2.0], 5)
-    for (const k of [0, 1]) {
-      const face = drawing(256, 176)
-      this.faces.push(face)
-      this.plate(face, 0.255, 0.175, [0, -0.022, 0], this.node(`toast_${k}`), true)
+    this.scene.background = new THREE.Color('#bcd0d6')
+    this.sky('#eaf3f6', '#7a6a4c', 1.35)
+    this.spot('#fff0c8', 60, [-2.6, -3.2, 3.9], [0.1, 0.2, 0.9], 0.75, 12)
+    this.bulb('#fff0d0', 260, [-6, 4, 12], 70)
+    this.screen = drawing(480, 250)
+    this.plate(this.screen, 0.43, 0.224, [0, -0.1315, 0.135], this.node('machine'), true)
+    for (const name of ['phone', 'machine']) this.hot[name] = () => this.ask()
+    this.hot.horse = () => {
+      if (this.since < RESTS || this.neigh > 0) return
+      this.neigh = 1
+      this.feel({ noise: 'whinny', at: this.spotOf('horse_head', [0.3, -0.45, 0.12]), word: ['NEIGH!', '¡IIIH!'], pieces: 12, kick: 0.5 })
     }
-    this.bake()
-    const push = () => {
-      if (this.toasting >= 0) return
-      this.toasting = 0
-      this.feel({ noise: 'lever', at: this.spotOf('lever', [0, -0.05, 0]), word: ['CLACK!', '¡CLAC!'], pieces: 8, kick: 0.6 })
-    }
-    for (const name of ['lever', 'toast_0', 'toast_1', 'toaster']) this.hot[name] = push
-    this.mark('lever', () => this.toasting < 0 ? this.spotOf('lever', [0, -0.05, this.up > 0.5 ? 0 : -0.1]) : undefined)
+    this.mark('phone', () => this.since < RESTS ? undefined : this.spotOf('phone', [-0.03, -0.05, 0.03]))
   }
 
-  /** A product, fresh: a page with its bars, its picture and its button. */
-  private bake() {
-    const looks = [['#f1c32d', '#c2152f'], ['#4f7dff', '#f1c32d'], ['#5fae7c', '#efe7d6'], ['#e79a92', '#5b3f92']]
-    const [main, second] = looks[this.made % looks.length]
-    this.faces.forEach((texture, k) => {
-      const pen = (texture.image as HTMLCanvasElement).getContext('2d')!
-      const block = (colour: string, x: number, y: number, w: number, h: number) => {
-        pen.fillStyle = colour
-        pen.fillRect(x, y, w, h)
-      }
-      block('#151411', 0, 0, 256, 176)
-      block('#2b2924', 0, 0, 256, 26)
-      ;['#c2152f', '#f1c32d', '#5fae7c'].forEach((colour, i) => block(colour, 10 + i * 16, 9, 9, 9))
-      if ((this.made + k) % 2) {
-        block(main, 14, 40, 228, 62)
-        block(second, 28, 78, 64, 14)
-        for (let i = 0; i < 3; i++) block('#efe7d6', 14 + i * 78, 114, 70, 48)
-      } else {
-        block(main, 14, 40, 60, 122)
-        for (let i = 0; i < 5; i++) block(i % 2 ? second : main, 92 + i * 30, 146 - 22 * ((i * 2) % 5) - 16, 20, 22 * ((i * 2) % 5) + 32)
-      }
-      texture.needsUpdate = true
+  /** The machine: the calls so far, and a bar for each thing he could say. */
+  private show(grown: number) {
+    const shares = this.call < 0 ? [0, 0, 0] : CALLS[this.call].shares[spoken()]
+    const said = this.call >= 0 && grown === 1
+    const state = `${this.call} ${this.heard} ${grown.toFixed(2)} ${spoken()}`
+    if (state === this.drawn) return
+    this.drawn = state
+    const pen = (this.screen.image as HTMLCanvasElement).getContext('2d')!
+    pen.fillStyle = '#0c0b09'
+    pen.fillRect(0, 0, 480, 250)
+    pen.textBaseline = 'middle'
+    pen.textAlign = 'left'
+    pen.font = '30px Slab'
+    pen.fillStyle = '#f1c32d'
+    pen.fillText('JUAN-NANO', 18, 30)
+    pen.textAlign = 'right'
+    pen.font = '700 32px Mono'
+    pen.fillStyle = '#ff4a5e'
+    pen.fillText(String(this.heard).padStart(2, '0'), 462, 31)
+    SAYS.forEach(({ label }, k) => {
+      const y = 88 + k * 62
+      const won = said && k === this.answer
+      pen.beginPath()
+      pen.roundRect(18, y - 24, 92, 48, 24)
+      pen.fillStyle = won ? '#f1c32d' : '#2b2924'
+      pen.fill()
+      pen.textAlign = 'center'
+      pen.font = '700 30px Mono'
+      pen.fillStyle = won ? '#0c0b09' : '#efe7d6'
+      pen.fillText(label[spoken()], 64, y + 2)
+      pen.fillStyle = '#2b2924'
+      pen.fillRect(128, y - 11, 222, 22)
+      pen.fillStyle = won ? '#f1c32d' : '#b98f1c'
+      pen.fillRect(128, y - 11, 2.22 * shares[k] * grown, 22)
+      if (!said) return
+      pen.textAlign = 'right'
+      pen.font = '700 27px Mono'
+      pen.fillStyle = won ? '#efe7d6' : '#a49e91'
+      pen.fillText(percent(shares[k]), 466, y + 2)
     })
+    this.screen.needsUpdate = true
   }
 
-  play({ time, gap }: Moment) {
-    if (this.toasting >= 0) {
-      this.toasting += gap / 3
-      this.hours(Math.min(4, this.toasting * 4))
-      if (this.toasting < 1) {
-        this.up += (0 - this.up) * (1 - Math.exp(-gap * 12))
-        this.speed = 0
-      } else {
-        this.toasting = -1
-        this.made += 1
-        this.bake()
-        this.speed = 6.2
-        this.feel({ noise: 'pop', at: this.spotOf('toaster', [0, 0.6, 1.3]), word: ['POP!', '¡POP!'], colour: '#f1c32d', pieces: 26, size: 1.2, kick: 1 })
-      }
+  play({ gap, eye, breath }: Moment) {
+    this.neigh = Math.max(0, this.neigh - gap * 1.1)
+    const before = this.since
+    this.since += gap
+    if (before < ANSWERS && this.since >= ANSWERS) {
+      const { noise, word, colour } = SAYS[this.answer]
+      this.heard += 1
+      this.feel({ noise, word: [...word], colour, at: this.spotOf('horse_head', [0.3, -0.45, 0.12]), pieces: 18, size: 1.1, kick: 0.7 })
+      this.told(CALLS[this.call], this.answer)
     }
-    // Out they fly, and they land where they show.
-    if (this.toasting < 0) {
-      this.speed -= gap * 15
-      this.up += this.speed * gap
-      if (this.up < 1) {
-        this.up = 1
-        this.speed = Math.abs(this.speed) > 1 ? Math.abs(this.speed) * 0.35 : 0
-      }
-    }
-    const cooking = Math.max(0, this.toasting)
-    const shake = cooking ? Math.sin(time * 60) * 0.0015 : 0
-    this.pose('toast_0', 0, 0, 0.05 * (this.up - 1), this.up * 0.145)
-    this.pose('toast_1', 0, 0, -0.07 * (this.up - 1), this.up * 0.185)
-    this.pose('lever', 0, 0, 0, this.toasting >= 0 ? -0.1 : shake)
-    this.pose('needle', 0, 0, 1.9 - cooking * 3.8)
+    this.show(smooth(this.since, RINGS, ANSWERS))
+    const ringing = this.since < RINGS ? Math.sin(this.since * 90) * 0.05 : 0
+    const said = smooth(this.since, ANSWERS, ANSWERS + 0.08) * (1 - smooth(this.since, ANSWERS + 0.8, ANSWERS + 1.1))
+    const swing = said * Math.sin((this.since - ANSWERS) * 15)
+    const how = this.call < 0 ? -1 : this.answer
+    const listens = smooth(this.since, 0.2, RINGS) * (1 - smooth(this.since, ANSWERS, ANSWERS + 0.2))
+    // Yes goes up and down, no goes from side to side, and a doubt leans the head.
+    this.pose('horse_head', 0.02 * breath + 0.05 * listens + (how === 0 ? 0.17 * swing : 0) - 0.3 * Math.sin(this.neigh * Math.PI), 0.5 + eye.x * 0.14 + (how === 1 ? 0.24 * swing : 0), 0.05 * listens + (how === 2 ? 0.2 * said : 0) + 0.05 * Math.sin(this.neigh * 34) * this.neigh)
+    this.pose('horse_arm_phone', 0.01 * breath)
+    this.pose('phone', 0, ringing, ringing)
   }
 }

@@ -11,7 +11,7 @@ from levare.session import produce
 from theme import BPM
 
 NAMES = ["cut", "press", "sheet", "open", "shut", "note", "wipe", "ask", "yes", "no", "clean", "jump", "reload", "hurt", "coin",
-         "lever", "pop", "take", "back", "roll", "pig", "tomato", "cloud", "poke", "card", "on", "off", "sign", "horn"]  # fmt: skip
+         "ring", "whinny", "take", "back", "roll", "pig", "tomato", "cloud", "poke", "card", "on", "off", "sign", "horn"]  # fmt: skip
 song = Song("Touches", BPM, "D minor")
 at = song.form(*((name, 2 if name in ("open", "clean", "roll", "off") else 1) for name in NAMES))
 T = song.track
@@ -28,6 +28,7 @@ bassoon = T("bassoon", Sfz("BassoonStac"))
 tuba = T("tuba", Sfz("TubaStac"))
 guitar = T("guitar", Sfz("EGuitarFSBS-clean bridge 20260807"))
 high = T("trumpets", Sfz("TrumpetStac"))
+whinny = T("whinny", Sfz("TrumpetStraightMuteSus"))
 deep = T("trombones", Sfz("TromboneStac"))
 square = T("square", Surge("patches_3rdparty/Dan Maurer/Synths/Square Wave", set=DRY))
 motor = T("motor", Surge("patches_3rdparty/Dan Maurer/Synths/Square Wave", set=DRY, glide=200))
@@ -73,13 +74,10 @@ square.line(at["reload"], "D5:.125 F5:.125 A5:.125 D6:.125 F6:.125 A6:.35", 92)
 square.note(at["hurt"], "A4", 0.8, 96)
 square.bend((at["hurt"], 0), (at["hurt"] + 0.75, -14), (at["hurt"] + 0.9, 0))
 square.line(at["coin"], "A5:.15 D6:.5", 78)
-hit("tom_low", at["lever"], 96)
-hit("sidestick", at["lever"] + 0.12, 112)
-hit("claves", at["lever"], 70)
-hit("bongo_high", at["pop"], 118)
-guitar.note(at["pop"] + 0.05, "D4", 0.9, 100)
-guitar.bend((at["pop"], -10), (at["pop"] + 0.35, 2), (at["pop"] + 0.6, 0))
-bells.note(at["pop"] + 0.1, "D7", 1, 88)
+for k in range(16):  # two bells, and a hammer between them
+    bells.note(at["ring"] + k * 0.1, "A6" if k % 2 == 0 else "C#7", 0.12, 96 if k % 2 == 0 else 84)
+whinny.note(at["whinny"], "D5", 2.2, 108)
+whinny.bend((at["whinny"], -3), (at["whinny"] + 0.25, 2), *((at["whinny"] + 0.25 + k * 0.11, 2 - k * 0.55 + (0.9 if k % 2 else -0.9)) for k in range(1, 17)), (at["whinny"] + 2.4, 0))
 hit("claves", at["take"], 88)
 bells.line(at["take"] + 0.1, "A6:.15 D7:.8", 82)
 hit("conga_mute", at["back"], 104)
@@ -123,6 +121,7 @@ desk = Desk(
         "tuba": Channel(-4, fx=[fx.saturate(5, 0.4)], sends=ROOM),
         "guitar": Channel(-5, fx=[fx.amp(8, 0, "Direct Cabinet N3")], sends={"spring": -8}),
         "trumpets": Channel(-8, sends=ROOM),
+        "whinny": Channel(-6, fx=[fx.low_cut(250)], sends=ROOM),
         "trombones": Channel(-9, sends=ROOM),
         "square": Channel(-11, fx=[fx.high_cut(8000)]),
         "motor": Channel(-16, fx=[fx.high_cut(2500), fx.tremolo(12, 0.6)]),
