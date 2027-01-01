@@ -18,9 +18,9 @@ BEAT = RATE * 60 // 160
 EDGE = RATE * 3 // 20  # What each take has before and after its place.
 TAKE = 16 * BEAT
 OUT = Path("public/sound")
-SCENES = ("house", "bossa", "twist", "chip", "tiptoe", "drive", "pawn", "sky", "aloha", "gold")
+SCENES = ("house", "bossa", "western", "twist", "chip", "drive", "pawn", "sky", "aloha", "gold")
 LONGEST = {"open": 4.5, "clean": 3.8, "roll": 2.2}
-QUIET = {"press": -8, "jump": -7, "coin": -10, "hurt": -5, "note": -3, "wipe": -5, "cut": -7, "sign": -8, "sheet": -5, "back": -4, "reload": -4, "poke": -3}
+QUIET = {"press": -8, "jump": -7, "coin": -10, "hurt": -5, "note": -3, "wipe": -5, "cut": -7, "sign": -8, "sheet": -5, "back": -4, "reload": -4, "poke": -3, "ring": -4, "whinny": -3}
 
 
 def mp3(audio, quality):

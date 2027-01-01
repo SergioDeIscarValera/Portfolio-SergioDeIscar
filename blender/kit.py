@@ -23,6 +23,7 @@ PALETTE = {
     "shelf": "#4b3a28", "shelf_dark": "#33271b", "shop": "#54492f", "glass": "#9fc0b4", "neon_green": "#67f08a", "neon_red": "#ff4a5e",
     "panelling": "#a5652a", "panelling_dark": "#7f4a1c", "crust": "#c98a3c", "crumb": "#f0d59a", "formica": "#d9cfa8",
     "plaster": "#e8e2d2", "chair_stripe": "#d9cfb6", "bottle": "#3d6b4a",
+    "sweater": "#cf6a1c", "haze": "#9db38f", "hill": "#4f6b45", "hill_dark": "#36502f", "pool": "#3f9fc4", "pool_light": "#7cc6dd", "carrot": "#e8742a", "mane": "#4f2a14",
 }
 
 

@@ -1,5 +1,7 @@
 /** The document is written in English; each text carries its Spanish in `data-es`. */
 export type Language = 'en' | 'es'
+/** The same, in both. */
+export type Words = readonly [en: string, es: string]
 
 let language: Language = 'en'
 
@@ -14,6 +16,12 @@ const PLACES = [
     }
   }),
 ]
+
+/** The place of the language in use in each `Words`. */
+export const spoken = () => (language === 'es' ? 1 : 0)
+
+/** One decimal, as each language writes it. */
+export const percent = (share: number, place: 0 | 1 = spoken()) => place ? `${share.toFixed(1).replace('.', ',')} %` : `${share.toFixed(1)}%`
 
 export function speak(wanted: Language) {
   language = wanted

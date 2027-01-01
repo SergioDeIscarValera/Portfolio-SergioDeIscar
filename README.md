@@ -23,7 +23,7 @@ A portfolio is a briefcase, so this one opens. It is an homage to Pulp Fiction i
 There is no game engine and no video behind it. The scenes are Python, the picture is a shader, and the music is a score written as code.
 
 <div align="center">
-<a href="https://sergiodeiscarvalera.github.io/Portfolio-SergioDeIscar/"><picture><source type="image/avif" srcset="docs/readme/film.avif"><img src="docs/readme/film.webp" width="100%" alt="The ten scenes, one after another. The wolf opens the case, a kitchen gets cleaned, the hen and the wolf dance the twist, a console is handed over, a toaster pops an MVP, a car passes the signs of the career, a tool comes off its shelf, a drone rolls, the first projects have breakfast, and the cards wait inside the case."></picture></a>
+<a href="https://sergiodeiscarvalera.github.io/Portfolio-SergioDeIscar/"><picture><source type="image/avif" srcset="docs/readme/film.avif"><img src="docs/readme/film.webp" width="100%" alt="The ten scenes, one after another. The wolf opens the case, a kitchen gets cleaned, a horse on a balcony answers the phone with one word, the hen and the wolf dance the twist, a console is handed over, a car passes the signs of the career, a tool comes off its shelf, a drone rolls, the first projects have breakfast, and the cards wait inside the case."></picture></a>
 </div>
 
 <p align="center"><sub>The page has sound. This does not: <a href="https://sergiodeiscarvalera.github.io/Portfolio-SergioDeIscar/">open the case</a>.</sub></p>
@@ -31,8 +31,8 @@ There is no game engine and no video behind it. The scenes are Python, the pictu
 ## What you get
 
 - **Ten scenes that fill the window.** Little text: a name, a sentence and a button. The rest waits behind *More*.
-- **Things that answer.** Clean the kitchen, pull the lever, take a tool off the shelf, make the console jump. Each touch has its own sound and its own mark on the paper.
-- **One tune, ten bands.** Noir jazz, bossa nova, a twist, a chiptune. All of them keep the same bars, so when the scene changes the next band takes the song where the last one leaves it.
+- **Things that answer.** Clean the kitchen, call the horse, take a tool off the shelf, make the console jump. Each touch has its own sound and its own mark on the paper.
+- **One tune, ten bands.** Noir jazz, bossa nova, a western, a twist, a chiptune. All of them keep the same bars, so when the scene changes the next band takes the song where the last one leaves it.
 - **A picture that looks printed.** Ink on the outlines, halftone in the shadows and the grain of cheap paper, drawn over every frame.
 - **A page, not a film.** An index, links and the back button. In English and Spanish, on a phone too.
 - **It behaves.** The first scene is about 2 MB. Only the scenes nearby stay loaded, one sign plays at a time, and at rest it draws half the pictures.
@@ -44,9 +44,9 @@ There is no game engine and no video behind it. The scenes are Python, the pictu
 | --- | --- |
 | The case | Who opens it |
 | Bonnie's kitchen | [Mr. Wolf](https://github.com/SergioDeIscarValera/mr-wolf), a control room for coding agents |
+| The balcony | [juan-nano](https://github.com/SergioDeIscarValera/juan-nano), a small model that answers in one word |
 | The twist | [levare](https://github.com/SergioDeIscarValera/levare), music written in code |
 | The gold watch | [rc3ds](https://github.com/SergioDeIscarValera/3ds-remote-controller), a real Nintendo 3DS in the hands of an agent |
-| The toaster | MVP Maker |
 | The back seat | The career, on the signs of the road |
 | The pawn shop | The stack: forty tools, on their shelves |
 | The trunk | Drones |

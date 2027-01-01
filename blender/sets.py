@@ -528,72 +528,100 @@ def shop():
             k += 1
 
 
-def toaster():
-    """Butch's kitchen, very quiet, and something about to pop."""
+def balcony():
+    """The boss takes a call by the pool, over the hills. This one lives on a balcony."""
     s = Part("set")
-    s.box("panelling", (6, .1, 2.8), (0, 1.3, 1.4))
-    for k in range(22):
-        s.box("panelling_dark", (.014, .012, 2.8), (-2.9 + k * .275, 1.245, 1.4))
-    # The door on the left, the window on the right.
-    s.box("trim", (1.02, .05, 2.2), (-1.62, 1.24, 1.1))
-    s.box("wallpaper", (.86, .05, 2.1), (-1.62, 1.22, 1.05))
-    s.ball("gold_dim", .035, (-1.28, 1.16, 1.12), detail=2)
-    s.box("sky", (.80, .03, .95), (1.42, 1.24, 1.72))
-    for x in (1.0, 1.42, 1.84):
-        s.box("trim", (.05, .07, 1.05), (x, 1.21, 1.72))
-    for z in (1.20, 1.72, 2.24):
-        s.box("trim", (.89, .07, .05), (1.42, 1.21, z))
-    for k in range(7):
-        s.box("blind", (.80, .04, .012), (1.42, 1.17, 2.18 - k * .055), 0, (.5, 0, 0))
-    # A calendar of old fights.
-    s.box("cream", (.40, .016, .52), (-.72, 1.235, 1.72))
-    s.box("red", (.34, .014, .20), (-.72, 1.226, 1.84))
-    for i in range(3):
-        for j in range(4):
-            s.box("ink", (.05, .013, .025), (-.84 + j * .08, 1.226, 1.66 - i * .06))
-    # The counter.
-    s.box("formica", (6, 1.0, .06), (0, .75, .92), .01)
-    s.box("chrome", (6, .02, .05), (0, .245, .92))
-    s.box("wood", (6, .85, .88), (0, .80, .44))
-    s.box("formica", (6, .03, .16), (0, 1.22, 1.03))
-    # Beside it: the box of tarts, a mug, a jar, a plate.
-    s.box("red", (.30, .10, .42), (-.62, .80, 1.16), .006, (0, 0, .22))
-    s.box("gold", (.24, .012, .12), (-.632, .748, 1.27), .004, (0, 0, .22))
-    s.box("crumb", (.16, .012, .12), (-.632, .748, 1.10), .004, (0, 0, .22))
-    s.cylinder("cream", .055, .055, .12, (.66, .62, 1.01), 14)
-    s.tube("cream", [(.71, .62, 1.045), (.75, .62, 1.03), (.75, .62, .99), (.71, .62, .98)], [.010] * 4, 6)
-    s.cylinder("meat", .048, .048, .006, (.66, .62, 1.072), 14)
-    s.cylinder("glass", .07, .07, .17, (.92, .88, 1.035), 12)
-    s.cylinder("red", .076, .076, .035, (.92, .88, 1.135), 12)
-    s.cylinder("shirt", .17, .12, .02, (.36, .45, .96), 20)
-    s.build()
-    s = Part("toaster")
-    s.hull("chrome", [(x, y, z) for x, y, z in ((-.24, .52, .985), (.24, .52, .985), (-.24, .80, .985), (.24, .80, .985), (-.25, .53, 1.16), (.25, .53, 1.16), (-.25, .79, 1.16), (.25, .79, 1.16), (-.21, .57, 1.235), (.21, .57, 1.235), (-.21, .75, 1.235), (.21, .75, 1.235))])
-    s.box("ink", (.52, .30, .030), (0, .66, .972), .008)
-    for y in (.615, .705):
-        s.box("ink", (.34, .042, .006), (0, y, 1.237))
-    for x in (-.17, .17):
-        s.box("steel", (.012, .010, .13), (x, .523, 1.075), 0, (-.057, 0, 0))
-    s.box("ink", (.03, .012, .12), (.253, .66, 1.12))
-    s.cylinder("shirt", .052, .052, .010, (0, .519, 1.075), 20, (RIGHT_ANGLE, 0, 0))
+    for i in range(12):
+        for j in range(7):
+            s.box("terracotta" if (i + j) % 2 else "chair", (.49, .49, .04), (-2.75 + i * .5, -2.0 + j * .5, -.02), .006)
+    # The rail of the balcony: posts, bars and diamonds.
+    y = 1.05
+    s.box("cream", (6.2, .10, .05), (0, y, .965), .012)
+    s.box("cream", (6.2, .07, .05), (0, y, .12), .008)
     for k in range(5):
-        a = -1.9 + k * .95
-        s.box("ink", (.006, .012, .014), (.041 * math.sin(a), .512, 1.075 + .041 * math.cos(a)), 0, (0, a, 0))
+        s.box("cream", (.09, .09, 1.04), (-2.9 + k * 1.45, y, .52), .01)
+        s.ball("gold", .060, (-2.9 + k * 1.45, y, 1.055), detail=2)
+    for k in range(41):
+        x = -2.9 + k * .145
+        if k % 10 == 0:
+            continue
+        s.cylinder("cream", .011, .011, .82, (x, y, .54), 6)
+        if k % 5 == 2 or k % 5 == 3:
+            for z in (.50, .62):
+                s.hull("cream", [(x - .042, y, z), (x + .042, y, z), (x, y, z - .058), (x, y, z + .058), (x, y - .022, z), (x, y + .022, z)])
+    # The pool, its border and the far wall with the plants.
+    s.box("pool", (5.4, 6.4, .04), (4.1, 5.4, .50))
+    for k, (x, d, w) in enumerate(((2.3, 3.4, .9), (3.1, 4.3, 1.3), (2.6, 5.5, 1.1), (3.9, 6.6, 1.6), (2.5, 7.4, .8), (4.6, 5.0, 1.0))):
+        s.box("pool_light", (w, .05, .006), (x, d, .524))
+    s.box("cream", (.34, 6.9, .30), (1.25, 5.4, .44), .02)
+    s.box("cream", (5.8, .34, .30), (4.1, 2.05, .44), .02)
+    s.box("stone", (3.4, .6, .62), (4.9, 8.9, .72), .03)
+    s.box("cream", (3.6, .7, .07), (4.9, 8.9, 1.06), .02)
+    for k in range(7):
+        s.ball("leaf" if k % 2 else "leaves", .42 + .12 * (k * 5 % 3), (3.5 + k * .55, 9.6, 1.05 + .15 * (k * 3 % 4)), (1.1, .8, .9), 1)
+    # A table with its cloth, and what is left of lunch.
+    s.box("shirt", (1.90, .72, .035), (.10, -.72, .735), .010)
+    s.box("cream", (1.90, .012, .20), (.10, -1.078, .640), .004)
+    for x in (-.68, .88):
+        s.tube("chrome", [(x, -.72, .72), (x, -.72, 0)], [.03, .03], 8)
+    s.cylinder("cup", .185, .135, .022, (-.36, -.82, .764), 22)
+    s.cylinder("shirt", .130, .130, .006, (-.36, -.82, .778), 22)
+    for k, (dx, dy, a) in enumerate(((-.050, .010, .5), (.030, .035, -.4), (.040, -.045, 1.3))):
+        ax, ay = math.cos(a), math.sin(a)
+        s.tube("carrot", [(-.36 + dx - ax * .055, -.82 + dy - ay * .055, .800), (-.36 + dx + ax * .065, -.82 + dy + ay * .065, .796)], [.020, .005], 7)
+        s.hull("leaf", [(-.36 + dx - ax * r + ay * w, -.82 + dy - ay * r - ax * w, .800 + h) for r, w, h in ((.050, 0, .008), (.050, 0, -.008), (.110, .026, .012), (.120, 0, .020), (.110, -.026, .004))])
+    s.box("chrome", (.012, .17, .006), (-.60, -.82, .757), 0, (0, 0, .12))
+    # The chair he sits on.
+    s.box("wood", (.56, .50, .05), (0, .02, .43), .01)
+    s.box("wood", (.60, .05, .10), (0, .30, .88), .012)
+    for x in (-.27, .27):
+        s.box("wood", (.05, .05, .92), (x, .30, .46), .008)
+        s.box("wood", (.05, .05, .42), (x, -.20, .21), .008)
     s.build()
-    lever = Part("lever", (.272, .66, 1.170))
-    lever.box("red", (.055, .075, .026), (0, 0, 0), .006)
-    lever.build()
-    needle = Part("needle", (0, .508, 1.075))
-    needle.box("red", (.008, .006, .040), (0, 0, .015))
-    needle.build()
-    for k, y in enumerate((.615, .705)):
-        t = Part(f"toast_{k}", (0, y, 1.135))
-        t.box("crust", (.30, .030, .22), (0, 0, 0), .010)
-        t.box("crumb", (.265, .036, .185), (0, 0, 0), .008)
-        t.build()
+
+    far = Part("hills")
+    def ridge(colour, y, low, heights, x0, step, deep):
+        for k, (a, b) in enumerate(zip(heights, heights[1:])):
+            x = x0 + k * step
+            far.hull(colour, [(x, y, low), (x + step, y, low), (x, y, a), (x + step, y, b), (x, y + deep, low), (x + step, y + deep, low), (x, y + deep, a), (x + step, y + deep, b)])
+    ridge("haze", 46, -6, [3.2, 4.0, 3.6, 5.2, 6.4, 5.6, 7.2, 8.0, 7.0, 7.6, 6.2, 6.8, 5.4], -38, 6.4, 1.0)
+    near = [1.2, 1.8, 1.6, 2.6, 3.4, 4.4, 4.8, 5.4, 5.0, 5.6, 5.2, 4.6, 4.4]
+    ridge("hill", 30, -6, near, -26, 4.4, 1.0)
+    ridge("hill_dark", 19, -6, [-.2, .3, .1, .7, .4, 1.1, .9, 1.6, 1.3, 1.9, 1.5], -18, 3.6, 1.0)
+    for k in range(40):
+        u = (k * .618034) % 1 * 11.9
+        i = int(u)
+        x, z = -26 + u * 4.4, near[i] + (near[i + 1] - near[i]) * (u - i)
+        size = .55 + .5 * ((k * 7) % 5) / 5
+        if k % 4 == 1:
+            far.cylinder("hill_dark", size * .55, .05, size * 3.2, (x, 29.6, z + size * 1.1), 7)
+        else:
+            far.ball("hill_dark" if k % 3 else "hill", size, (x, 29.7, z + size * .35), (1.25, .6, .9), 1)
+    for k in range(18):
+        x = -17 + k * 1.95 + .5 * math.sin(k * 2.3)
+        far.ball("hill" if k % 3 == 0 else "hill_dark", .55 + .16 * (k * 5 % 4), (x, 18.7, .25 + .085 * k + .2 * math.sin(k * 1.7)), (1.3, .6, .9), 1)
+    for x, z, h in ((-10.5, .2, 3.4), (-9.2, .3, 2.7)):
+        far.tube("wood_dark", [(x, 18, z), (x + .15, 18, z + h)], [.08, .06], 6)
+        for j in range(7):
+            a = j * .9
+            far.hull("hill_dark", [(x + .15, 18, z + h + .05), (x + .15, 18.1, z + h - .05), (x + .15 + .55 * math.cos(a), 18 + .3 * math.sin(a), z + h + .22), (x + .15 + 1.05 * math.cos(a), 18 + .5 * math.sin(a), z + h - .25)])
+    far.build()
+
+    m = Part("machine", (.405, -.66, .753), -.13)
+    m.hull("red", [(x, y, z) for x in (-.235, .235) for y, z in ((-.13, .008), (.13, .008), (.13, .245), (.02, .300), (-.05, .300), (-.13, .02))])
+    m.box("ink", (.50, .285, .020), (0, 0, .010), .004)
+    for k in range(5):
+        m.box("ink", (.012, .100, .008), (-.17 + k * .025, .065, .283), 0, (-.463, 0, 0))
+    m.cylinder("gold", .022, .022, .016, (.14, .065, .285), 12, (-.463, 0, 0))
+    m.build()
+    cast.stand(cast.horse(), (0, 0, 0))
+    # The phone goes where the arm goes.
+    phone, arm = bpy.data.objects["phone"], bpy.data.objects["horse_arm_phone"]
+    phone.location = phone.location - arm.location
+    phone.parent = arm
 
 
 name, out = sys.argv[sys.argv.index("--") + 1:]
 bpy.ops.wm.read_factory_settings(use_empty=True)
-{"kitchen": kitchen, "twist": twist, "console": console, "trunk": trunk, "car": car, "shop": shop, "toaster": toaster}[name]()
+{"kitchen": kitchen, "twist": twist, "console": console, "trunk": trunk, "car": car, "shop": shop, "balcony": balcony}[name]()
 export(out)
